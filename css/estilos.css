@@ -163,7 +163,7 @@ a { color: inherit; }
 .marca { font-size: 1.2rem; }
 .logo .w2, .marca .w2 { font-weight: 500; color: var(--terracota); font-size: .55em; letter-spacing: 0; }
 .o-ant { position: relative; }
-.antenas { position: absolute; width: .74em; height: .65em; left: .02em; top: -.36em; overflow: visible; color: var(--tinta); }
+.antenas { position: absolute; width: .74em; height: .65em; left: .03em; top: -.27em; overflow: visible; color: var(--tinta); }
 .antenas path { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 1; }
 .marca .antenas path { stroke-width: 3.4; }
 .antenas .a1, .antenas .g1 { transform-box: view-box; transform-origin: 10px 28px; }
@@ -257,4 +257,34 @@ a { color: inherit; }
   .js .icono .dot { opacity: 1 !important; }
   .js .revelar { opacity: 1 !important; transform: none !important; }
   @view-transition { navigation: none; }
+}
+
+/* ---------- Personajes ---------- */
+.hero-lolo { width: min(52vw, 210px); margin: 1.6rem auto 0; }
+.lolo { display: block; width: 100%; height: auto; overflow: visible; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.lolo .antena { transform-box: view-box; }
+.lolo .izq { transform-origin: 660px 690px; }
+.lolo .der { transform-origin: 840px 660px; }
+.lolo .torso, .lolo .cabeza { transform-box: view-box; }
+.lolo .torso { transform-origin: 760px 1880px; }
+.lolo .cabeza { transform-origin: 760px 1010px; }
+.js .lolo { animation: entrar .8s cubic-bezier(.2,.8,.2,1) .35s both; }
+.js .lolo .torso { animation: torso-lolo 4.6s ease-in-out 1.2s infinite; }
+.js .lolo .cabeza { animation: cabeza-lolo 4.6s ease-in-out 1.55s infinite; }
+.js .lolo .antena { animation: antena-lolo 3s ease-in-out 1.4s infinite; }
+.js .lolo .der { animation-delay: 1.55s; animation-direction: reverse; }
+.lolo.toque .antena { animation: antena-rapida .7s ease-in-out !important; }
+@keyframes torso-lolo { 0%, 100% { transform: skewX(1.8deg) scaleY(1); } 25% { transform: skewX(0deg) scaleY(1.012); } 50% { transform: skewX(-1.8deg) scaleY(1); } 75% { transform: skewX(0deg) scaleY(1.012); } }
+@keyframes cabeza-lolo { 0%, 100% { transform: rotate(-2.2deg); } 50% { transform: rotate(2.6deg); } }
+@keyframes antena-lolo { 0%, 60%, 100% { transform: rotate(0); } 68% { transform: rotate(-6deg); } 76% { transform: rotate(4deg); } 84% { transform: rotate(-2deg); } }
+
+.yaya { float: right; width: 104px; height: auto; overflow: visible; margin: -.5rem 0 .5rem 1rem; shape-outside: margin-box; }
+#libro::after { content: ""; display: block; clear: both; }
+
+.murcielagos { display: block; width: 100%; max-width: 360px; height: auto; margin: 1.75rem auto 0; }
+.js .revelar .murcielagos { transition: transform .8s cubic-bezier(.2,.8,.2,1) .2s; }
+.js .revelar:not(.visible) .murcielagos { transform: translateY(12px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lolo, .lolo .torso, .lolo .cabeza, .lolo .antena { animation: none !important; transform: none !important; }
 }

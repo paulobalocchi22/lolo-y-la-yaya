@@ -18,6 +18,17 @@
     dibujables.forEach(function (el) { obs.observe(el); });
   }
 
+  if (reducir) document.querySelectorAll('svg.lolo, svg.yaya').forEach(function (s) { if (s.pauseAnimations) s.pauseAnimations(); });
+
+  // Lolo: al tocarlo mueve las antenas; con "reducir movimiento" la sonrisa queda quieta.
+  var lolo = document.querySelector('.lolo');
+  if (lolo) {
+    lolo.addEventListener('click', function () {
+      lolo.classList.remove('toque'); void lolo.getBoundingClientRect(); lolo.classList.add('toque');
+      setTimeout(function () { lolo.classList.remove('toque'); }, 750);
+    });
+  }
+
   // Al tocar el logo, Lolo mueve las antenas.
   var logo = document.querySelector('.logo');
   if (logo) {
